@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پروژه اول آمار مهندسی | قضیه بیز</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>پروژه اول: احتمال شرطی و قضیه بیز</h1>
+      <p>تحلیل احتمال وقوع خطا در یک سیستم کامپیوتری با استفاده از احتمال شرطی و قضیه بیز</p>
+    </header>
+
+    <section class="panel">
+      <h2>ورودی‌های مسئله</h2>
+      <div class="inputs">
+        <label>احتمال اولیه معیوب بودن سرور (درصد)
+          <input id="errorRate" type="number" min="0" max="100" step="0.1" value="5">
+        </label>
+        <label>احتمال هشدار در صورت معیوب بودن سرور (درصد)
+          <input id="detectionRate" type="number" min="0" max="100" step="0.1" value="90">
+        </label>
+        <label>احتمال هشدار اشتباه برای سرور سالم (درصد)
+          <input id="falseAlarmRate" type="number" min="0" max="100" step="0.1" value="10">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="calculateButton" type="button">محاسبه احتمال‌ها و رسم نمودارها</button>
+        <button id="resetButton" class="secondary" type="button">بازگشت به مقادیر پیشفرض</button>
+      </div>
+      <p class="note">مقادیر را به‌صورت درصد وارد کنید؛ مثلاً برای پنج درصد عدد 5 را بنویسید. اعشار با نقطه یا ویرگول قابل ورود است.</p>
+      <p id="inputError" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel">
+      <h2>نتایج محاسبات</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>عنوان احتمال</th><th>مقدار</th><th>درصد</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <div id="bayesSummary" class="summary" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>نمودارهای مقایسه‌ای</h2>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>احتمال خطا قبل و بعد از هشدار</h3>
+          <canvas id="priorPosteriorChart" aria-label="نمودار احتمال اولیه و پسین خطا"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>مقایسه احتمال خطا و سلامت</h3>
+          <canvas id="conditionalChart" aria-label="نمودار میله‌ای احتمال خطا و سلامت"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>درخت احتمال</h2>
+      <div class="tree-wrap">
+        <svg id="probabilityTree" class="tree-svg" viewBox="0 0 1000 510" role="img" aria-label="درخت احتمال خطا و هشدار"></svg>
+      </div>
+    </section>
+
+    <footer>پروژه آمار و احتمالات مهندسی — پیاده‌سازی با JavaScript</footer>
+  </main>
+  <script src="project1.js"></script>
+</body>
+</html>

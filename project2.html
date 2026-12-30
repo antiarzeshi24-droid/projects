@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پروژه دوم آمار مهندسی | توزیع نرمال و نمایی</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>پروژه دوم: توزیع نرمال و نمایی</h1>
+      <p>تحلیل زمان پاسخ‌گویی و زمان خرابی سیستم‌های کامپیوتری با احتمال‌های معمولی و شرطی</p>
+    </header>
+
+    <section class="panel">
+      <h2>ورودی‌های مسئله</h2>
+      <div class="inputs">
+        <label>میانگین زمان پاسخ‌گویی (میلی‌ثانیه)
+          <input id="mean" type="number" min="0" step="any" value="100">
+        </label>
+        <label>انحراف معیار زمان پاسخ‌گویی
+          <input id="std" type="number" min="0.000001" step="any" value="15">
+        </label>
+        <label>آستانه شرط نرمال (میلی‌ثانیه)
+          <input id="normalThreshold" type="number" min="0" step="any" value="120">
+        </label>
+        <label>پارامتر لامبدا در توزیع نمایی
+          <input id="lambda" type="number" min="0.000001" step="any" value="0.2">
+        </label>
+        <label>آستانه شرط نمایی (واحد زمان)
+          <input id="expThreshold" type="number" min="0" step="any" value="5">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="calculateButton" type="button">محاسبه و رسم نمودارها</button>
+        <button id="resetButton" class="secondary" type="button">بازگشت به مقادیر پیشفرض</button>
+      </div>
+      <p class="note">برای استفاده از مقادیر پیش‌فرض ، روی «محاسبه» کلیک کنید یا همه ورودی‌ها را تغییر ندهید. بازه ۸۵ تا ۱۱۵ و فاصله‌های ۱۰ و ۳ واحدی مطابق صورت پروژه نگه داشته شده‌اند.</p>
+      <p id="inputError" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel">
+      <h2>جدول نتایج عددی</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>توزیع</th><th>احتمال</th><th>مقدار</th><th>درصد</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>الف) توزیع نرمال برای زمان پاسخ‌گویی</h2>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>توزیع نرمال اصلی</h3>
+          <p>مساحت سمت راست آستانه، احتمال معمولی را نشان می‌دهد.</p>
+          <canvas id="normalOriginal" aria-label="نمودار توزیع نرمال اصلی"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>چگالی نرمال شرطی</h3>
+          <p>فقط مقادیر بزرگ‌تر از آستانه نگه داشته می‌شوند و مساحت دوباره به یک نرمال می‌شود.</p>
+          <canvas id="normalConditional" aria-label="نمودار چگالی نرمال شرطی"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ب) توزیع نمایی برای زمان خرابی سرور</h2>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>توزیع نمایی اصلی</h3>
+          <p>مساحت سمت راست آستانه، احتمال کارکرد بیشتر از آن زمان است.</p>
+          <canvas id="exponentialOriginal" aria-label="نمودار توزیع نمایی اصلی"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>چگالی نمایی شرطی</h3>
+          <p>چگالی زمان کارکرد با شرط گذشتن از آستانه، با مساحت کل برابر یک.</p>
+          <canvas id="exponentialConditional" aria-label="نمودار چگالی نمایی شرطی"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>پاسخ پرسش‌های تحلیلی</h2>
+      <ol class="explain-list">
+        <li>با شرطی شدن، بخش خارج از شرط حذف می‌شود و چگالی بخش مجاز بر احتمال همان بخش تقسیم می‌شود؛ در نتیجه منحنی شرطی ارتفاع و مقیاس متفاوتی پیدا می‌کند.</li>
+        <li>مساحت بخش انتخاب‌شده زیر منحنی اصلی می‌تواند کمتر از یک باشد؛ اما در چگالی شرطی، همان بخش به کل فضای جدید تبدیل می‌شود و مساحت آن برابر یک است.</li>
+        <li>توزیع نرمال شرطی، نرمال کامل نیست؛ بلکه یک توزیع نرمال بریده‌شده است.</li>
+        <li>توزیع نمایی خاصیت بی‌حافظگی دارد؛ یعنی با دانستن اینکه سرور تا زمان مشخصی کار کرده، توزیع زمان باقی‌مانده همچنان نمایی با همان پارامتر است.</li>
+        <li>توزیع نرمال خاصیت بی‌حافظگی ندارد؛ این ویژگی در این مسئله برای توزیع نمایی برقرار است.</li>
+      </ol>
+    </section>
+
+    <footer>پروژه آمار و احتمالات مهندسی — پیاده‌سازی با JavaScript</footer>
+  </main>
+  <script src="project2.js"></script>
+</body>
+</html>
